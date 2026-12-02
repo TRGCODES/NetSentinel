@@ -75,15 +75,15 @@ The dashboard opens at **http://localhost:5000**. On Windows you can double-clic
 ## How it works
 
 ```mermaid
-flowchart LR
-    T["Traffic generator<br/>~20 normal conn/s<br/>+ 5 attack types"] --> N["Campus network<br/>switching · VLANs · routing<br/>NAT · Spanning Tree"]
-    N --> A["ACL CAMPUS_EDGE<br/>on R1-CORE"]
-    A --> F["Feature extractor<br/>41 NSL-KDD features<br/>2 s window · last 255 conns"]
-    F --> M["Random Forest<br/>100 trees<br/>attack / normal + confidence"]
-    M --> D{"Decision rule<br/>per source"}
-    D -- "evidence strong" --> R["Narrow Cisco ACL rule<br/>at line 1–9"]
-    R --> A
+flowchart TD
+    T["<b>Traffic generator</b><br/>~20 normal connections/s + 5 attack types"] --> N["<b>Campus network</b><br/>switching · VLANs · routing · NAT · Spanning Tree"]
+    N --> A["<b>ACL CAMPUS_EDGE on R1-CORE</b><br/>first match wins"]
+    A --> F["<b>Feature extractor</b><br/>41 NSL-KDD features · 2 s window · last 255 connections"]
+    F --> M["<b>Random Forest</b> · 100 trees<br/>attack or normal + confidence"]
+    M --> D{"<b>Decision rule</b><br/>per source"}
+    D -- "strong evidence" --> R["<b>Narrow Cisco ACL rule</b><br/>inserted at line 1–9"]
     D -- "not enough" --> W["Keep watching"]
+    R -. "takes effect next second" .-> A
 ```
 
 The whole loop runs once every simulated second. The model is trained offline and only loaded at start-up.
@@ -159,11 +159,13 @@ Tested on two sets that were never used for training.
 - Every false positive on the campus set is a real user whose connection *failed during a flood*. No connection
   that was delivered normally was flagged.
 - A baseline trained on NSL-KDD alone caught **0 %** of the Telnet brute force on this network; NetSentinel catches **100 %**.
-- Random Forest was chosen over Decision Tree, Logistic Regression and Naive Bayes on a 20 % hold-out (F1 98.7 %, recall 99.9 %).
+- Random Forest was chosen over Decision Tree, Logistic Regression and Naive Bayes on a 20 % hold-out (F1 98.7%, recall 99.9%).
 
 <p align="center">
-  <img src="results/detection_by_attack.png" width="49%" alt="Detection rate per attack: baseline vs NetSentinel">
-  <img src="results/confusion_matrix.png" width="49%" alt="Confusion matrix on the campus test set">
+  <img src="results/detection_by_attack.png" width="80%" alt="Detection rate per attack: baseline vs NetSentinel">
+</p>
+<p align="center">
+  <img src="results/confusion_matrix.png" width="55%" alt="Confusion matrix on the campus test set">
 </p>
 
 ### The same attacks, with and without the AI
