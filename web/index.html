@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetSentinel – Campus Network</title>
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 24 24" class="brand-mark" aria-hidden="true"><path d="M12 2.5l8 3v6.2c0 4.9-3.4 8.6-8 9.8-4.6-1.2-8-4.9-8-9.8V5.5z"/><path d="M8.3 12.2l2.6 2.6 4.8-5" class="tick"/></svg>
+    <div>
+      <div class="brand-name">NetSentinel</div>
+      <div class="brand-sub">Campus network that defends itself</div>
+    </div>
+  </div>
+  <div class="top-controls">
+    <div class="clock" title="Simulated time"><span id="simTime">0</span> s</div>
+    <button id="btnRun" class="btn" title="Pause or resume the simulation">Pause</button>
+    <label class="toggle" title="Show the everyday campus traffic as coloured capsules moving on the cables">
+      <input type="checkbox" id="chkTraffic" checked><span>Live traffic</span>
+    </label>
+    <div class="seg" id="shieldSeg" role="radiogroup" aria-label="AI shield">
+      <span class="seg-label">AI shield</span>
+      <button data-mode="off">Off</button>
+      <button data-mode="ids">Alert only</button>
+      <button data-mode="ips">Auto-block</button>
+    </div>
+    <button id="btnReset" class="btn ghost" title="Start again with a fresh network">Reset</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="stage" aria-label="Campus network map">
+    <div class="kpis" id="kpis"></div>
+    <svg id="map" viewBox="0 0 1170 735" preserveAspectRatio="xMidYMid meet" aria-label="Network map"></svg>
+    <div class="legend" id="legend"></div>
+    <div class="hint" id="hint">Click any device to open it. Click a cable to unplug it. Drag a Wi-Fi guest to move it.</div>
+  </section>
+
+  <aside class="side">
+    <div class="dock" id="dock" hidden>
+      <div class="dock-bar"><div class="dock-tabs" id="dockTabs"></div>
+        <button class="btn small next" id="dockNext" hidden></button><button class="btn ghost small" id="dockMin">Back to Lab</button><button class="win-close" id="dockClose" title="Close all device windows">&times;</button></div>
+      <div class="dock-msg" id="dockMsg"></div>
+      <div class="dock-body" id="windows"></div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab on" data-tab="lab">Lab</button>
+      <button class="tab" data-tab="security">Security <span class="dot-alert" id="secDot" hidden></span></button>
+      <button class="tab" data-tab="firewall">Firewall</button>
+      <button class="tab" data-tab="ai">AI model</button>
+    </nav>
+    <div class="panel on" id="tab-lab"></div>
+    <div class="panel" id="tab-security"></div>
+    <div class="panel" id="tab-firewall"></div>
+    <div class="panel" id="tab-ai"></div>
+    <div class="toast-wrap" id="toasts"></div>
+  </aside>
+</main>
+
+<section class="timeline collapsed" id="timeline" aria-label="Packet timeline">
+  <div class="tl-head">
+    <div class="tl-title"><strong>Simulation panel</strong> <span id="tlCaption">Run something from the Lab or type a command on a device. Every packet appears in the event list.</span></div>
+    <div class="tl-controls">
+      <button class="icon-btn" id="tlPrev" title="Previous frame">&#9664;&#9664;</button>
+      <button class="icon-btn" id="tlPlay" title="Play / pause">&#10074;&#10074;</button>
+      <button class="icon-btn" id="tlNext" title="Next frame">&#9654;&#9654;</button>
+      <div class="seg small" id="speedSeg">
+        <button data-speed="1.6">Slow</button><button data-speed="1">Normal</button><button data-speed="0.5">Fast</button>
+      </div>
+      <button class="icon-btn" id="tlToggle" title="Show or hide">&#9662;</button>
+    </div>
+  </div>
+  <div class="tl-body">
+    <div class="tl-events"><div class="tl-head-row"><span>Vis</span><span>Time (s)</span><span>Last device</span><span>At device</span><span>Type</span></div><ol class="tl-steps" id="tlSteps"></ol></div>
+    <div class="tl-detail" id="tlDetail"></div>
+  </div>
+</section>
+
+<script src="/web/app.js"></script>
+<script src="/web/lab.js"></script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+{
+  "models": {
+    "netsentinel": {
+      "kddtest": {
+        "accuracy": 0.7842,
+        "precision": 0.9697,
+        "recall": 0.641,
+        "f1": 0.7718,
+        "roc_auc": 0.9675,
+        "false_positive_rate": 0.0265,
+        "confusion_matrix": {
+          "TN": 9454,
+          "FP": 257,
+          "FN": 4607,
+          "TP": 8226
+        }
+      },
+      "simtest": {
+        "accuracy": 0.9793,
+        "precision": 0.9698,
+        "recall": 0.9956,
+        "f1": 0.9825,
+        "roc_auc": 0.9939,
+        "false_positive_rate": 0.0435,
+        "confusion_matrix": {
+          "TN": 35140,
+          "FP": 1597,
+          "FN": 228,
+          "TP": 51207
+        }
+      }
+    },
+    "baseline": {
+      "kddtest": {
+        "accuracy": 0.7686,
+        "precision": 0.9677,
+        "recall": 0.614,
+        "f1": 0.7513,
+        "roc_auc": 0.9655,
+        "false_positive_rate": 0.0271,
+        "confusion_matrix": {
+          "TN": 9448,
+          "FP": 263,
+          "FN": 4953,
+          "TP": 7880
+        }
+      },
+      "simtest": {
+        "accuracy": 0.9409,
+        "precision": 0.9495,
+        "recall": 0.9492,
+        "f1": 0.9493,
+        "roc_auc": 0.9578,
+        "false_positive_rate": 0.0707,
+        "confusion_matrix": {
+          "TN": 34139,
+          "FP": 2598,
+          "FN": 2613,
+          "TP": 48822
+        }
+      }
+    }
+  },
+  "detection_by_attack_simtest": {
+    "netsentinel": {
+      "SYN Flood": 0.9848,
+      "ICMP Flood": 1.0,
+      "Port Scan": 1.0,
+      "Ping Sweep": 1.0,
+      "Brute-Force": 1.0
+    },
+    "baseline": {
+      "SYN Flood": 0.9943,
+      "ICMP Flood": 0.9983,
+      "Port Scan": 0.9998,
+      "Ping Sweep": 1.0,
+      "Brute-Force": 0.0
+    }
+  },
+  "simtest_details": {
+    "fpr_normal_delivered": 0.0,
+    "fpr_normal_failed_during_flood": 0.6446,
+    "n_normal_failed_during_flood": 2476,
+    "family_accuracy_on_caught_attacks": 1.0
+  },
+  "top_features": [
+    [
+      "dst_bytes",
+      0.123
+    ],
+    [
+      "src_bytes",
+      0.1096
+    ],
+    [
+      "logged_in",
+      0.0861
+    ],
+    [
+      "count",
+      0.0724
+    ],
+    [
+      "flag_SF",
+      0.0671
+    ],
+    [
+      "srv_count",
+      0.0533
+    ],
+    [
+      "dst_host_serror_rate",
+      0.0487
+    ],
+    [
+      "dst_host_srv_diff_host_rate",
+      0.0348
+    ],
+    [
+      "serror_rate",
+      0.0294
+    ],
+    [
+      "same_srv_rate",
+      0.027
+    ],
+    [
+      "service_ecr_i",
+      0.0239
+    ],
+    [
+      "protocol_type_icmp",
+      0.0216
+    ],
+    [
+      "dst_host_count",
+      0.021
+    ],
+    [
+      "service_http",
+      0.0191
+    ],
+    [
+      "srv_diff_host_rate",
+      0.0189
+    ]
+  ],
+  "validation_comparison": {
+    "Random Forest": {
+      "accuracy": 0.9862,
+      "precision": 0.9758,
+      "recall": 0.999,
+      "f1": 0.9873,
+      "train_seconds": 24.2
+    },
+    "Decision Tree": {
+      "accuracy": 0.9814,
+      "precision": 0.9768,
+      "recall": 0.9888,
+      "f1": 0.9828,
+      "train_seconds": 9.7
+    },
+    "Logistic Regression": {
+      "accuracy": 0.9718,
+      "precision": 0.9639,
+      "recall": 0.9841,
+      "f1": 0.9739,
+      "train_seconds": 18.9
+    },
+    "Naive Bayes": {
+      "accuracy": 0.4674,
+      "precision": 0.6067,
+      "recall": 0.0122,
+      "f1": 0.0239,
+      "train_seconds": 1.6
+    }
+  },
+  "test_sizes": {
+    "kddtest": 22544,
+    "simtest": 88172
+  }
+}

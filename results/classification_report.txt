@@ -1,0 +1,10 @@
+NetSentinel - Random Forest on the simulated network test set
+
+              precision    recall  f1-score   support
+
+      normal     0.9936    0.9565    0.9747     36737
+      attack     0.9698    0.9956    0.9825     51435
+
+    accuracy                         0.9793     88172
+   macro avg     0.9817    0.9760    0.9786     88172
+weighted avg     0.9797    0.9793    0.9792     88172

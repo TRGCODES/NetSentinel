@@ -1,0 +1,30 @@
+{
+  "Random Forest": {
+    "accuracy": 0.9862,
+    "precision": 0.9758,
+    "recall": 0.999,
+    "f1": 0.9873,
+    "train_seconds": 24.2
+  },
+  "Decision Tree": {
+    "accuracy": 0.9814,
+    "precision": 0.9768,
+    "recall": 0.9888,
+    "f1": 0.9828,
+    "train_seconds": 9.7
+  },
+  "Logistic Regression": {
+    "accuracy": 0.9718,
+    "precision": 0.9639,
+    "recall": 0.9841,
+    "f1": 0.9739,
+    "train_seconds": 18.9
+  },
+  "Naive Bayes": {
+    "accuracy": 0.4674,
+    "precision": 0.6067,
+    "recall": 0.0122,
+    "f1": 0.0239,
+    "train_seconds": 1.6
+  }
+}
